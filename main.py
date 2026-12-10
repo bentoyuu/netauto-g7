@@ -39,8 +39,13 @@ def main(argumentos):
         print("Reporte creado:", ruta)
     if config.obtener("WEBEX_TOKEN") and config.obtener("WEBEX_ROOM_ID"):
         import webex_notificar
-        webex_notificar.enviar(reporte.texto_webex(equipos))
-        print("Resumen enviado a Webex")
+        try:
+            webex_notificar.enviar(reporte.texto_webex(equipos))
+            print("Resumen enviado a Webex")
+        except Exception as error:
+            print("[error] Webex:", error)
+    else:
+        print("[omitido] Webex: falta WEBEX_TOKEN / WEBEX_ROOM_ID en .env")
     return 0
 
 

@@ -46,6 +46,11 @@ def test_env_no_pisa_variables(tmp_path, monkeypatch):
     assert os.environ["ROUTER_USER"] == "cisco"
 
 
+def test_valor_de_plantilla_se_ignora(monkeypatch):
+    monkeypatch.setenv("WEBEX_TOKEN", "escribir_aqui")
+    assert config.obtener("WEBEX_TOKEN") is None
+
+
 def test_resumen():
     assert reporte.resumen(EQUIPOS) == {"total": 2, "en_linea": 1, "con_alerta": 1}
 

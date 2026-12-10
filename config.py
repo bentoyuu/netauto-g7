@@ -23,6 +23,8 @@ def cargar_env(ruta=RUTA_ENV):
 def obtener(clave, defecto=None, obligatorio=False):
     """Devuelve una variable de configuracion; falla si es obligatoria y no existe."""
     valor = os.environ.get(clave, defecto)
+    if valor == "escribir_aqui":  # valor de plantilla de .env.example
+        valor = None
     if obligatorio and not valor:
         raise SystemExit("ERROR: falta la variable " + clave + " en el archivo .env")
     return valor
