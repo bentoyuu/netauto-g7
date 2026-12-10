@@ -1,0 +1,37 @@
+---
+# Configuracion basica de seguridad del router (lab 7.4.7 + buenas practicas)
+- name: CONFIGURAR LOOPBACK, BANNER, NTP Y SSH
+  hosts: routers
+  gather_facts: false
+
+  tasks:
+    - name: CREAR LOOPBACK 77 DE MONITOREO
+      ios_config:
+        parents: interface Loopback77
+        lines:
+          - description Red de monitoreo NOC - Ansible
+          - ip address 10.77.77.1 255.255.255.0
+
+    - name: AJUSTES DE SEGURIDAD
+      ios_config:
+        lines:
+          - service password-encryption
+          - ip ssh version 2
+          - ntp server 192.168.56.1
+          - logging host 192.168.56.10
+
+    - name: BANNER DE ADVERTENCIA
+      ios_banner:
+        banner: motd
+        text: "Acceso solo para personal autorizado - NetAuto G7"
+        state: present
+
+    - name: VERIFICAR INTERFACES
+      ios_command:
+        commands:
+          - show ip interface brief
+      register: salida
+
+    - name: MOSTRAR RESULTADO
+      debug:
+        var: salida.stdout_lines[0]

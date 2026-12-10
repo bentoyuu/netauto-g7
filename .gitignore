@@ -1,0 +1,13 @@
+# Credenciales: nunca se suben
+.env
+.vault_pass
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+# Archivos generados
+reportes/*
+!reportes/.gitkeep
+backups/*
+!backups/.gitkeep
+ansible/backups/*.txt

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>NetAuto G7 - Panel de red</title>
+<style>
+ body{font-family:Arial;margin:30px;background:#f4f6f9} h1{color:#0b4f8a}
+ .k{display:inline-block;background:#fff;padding:10px 18px;margin-right:10px;border-radius:6px;box-shadow:0 1px 3px #0003}
+ table{border-collapse:collapse;width:100%;background:#fff;margin-top:15px}
+ th{background:#0b4f8a;color:#fff;padding:6px;text-align:left} td{padding:5px;border-bottom:1px solid #ddd}
+ .ok{color:green;font-weight:bold} .mal{color:#b00;font-weight:bold}
+</style></head>
+<body>
+<h1>NetAuto G7 - Panel de red</h1>
+<p>Ultima actualizacion: {{ fecha }}</p>
+<div class="k">Equipos: <b>{{ resumen.total }}</b></div>
+<div class="k">En linea: <b>{{ resumen.en_linea }}</b></div>
+<div class="k">Con alerta: <b>{{ resumen.con_alerta }}</b></div>
+<table>
+<tr><th>Origen</th><th>Nombre</th><th>IP</th><th>Modelo</th><th>Tipo</th><th>Estado</th></tr>
+{% for e in equipos %}
+<tr><td>{{ e.origen }}</td><td>{{ e.nombre }}</td><td>{{ e.ip }}</td><td>{{ e.modelo }}</td><td>{{ e.tipo }}</td>
+<td class="{{ 'ok' if e.estado|lower in ['reachable','online','up'] else 'mal' }}">{{ e.estado }}</td></tr>
+{% endfor %}
+</table>
+</body></html>

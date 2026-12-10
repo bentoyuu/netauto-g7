@@ -1,0 +1,17 @@
+---
+# Respaldo del running-config (basado en el lab 7.4.7)
+- name: RESPALDO AUTOMATICO DEL RUNNING-CONFIG
+  hosts: routers
+  gather_facts: false
+
+  tasks:
+    - name: MOSTRAR EL RUNNING-CONFIG
+      ios_command:
+        commands:
+          - show running-config
+      register: config
+
+    - name: GUARDAR EN ./backups/
+      copy:
+        content: "{{ config.stdout[0] }}"
+        dest: "backups/show_run_{{ inventory_hostname }}.txt"
