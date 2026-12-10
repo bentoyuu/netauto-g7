@@ -1,7 +1,7 @@
 # Imagen para ejecutar las pruebas dentro de Jenkins
-FROM python:3.8-slim
+FROM python:3.8-slim-buster
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --progress-bar off -r requirements.txt
 COPY . .
 CMD ["sh", "-c", "flake8 --max-line-length=100 --exclude=.git && pytest -v"]
