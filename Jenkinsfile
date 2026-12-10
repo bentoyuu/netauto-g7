@@ -39,6 +39,7 @@ pipeline {
 }
 
 def avisarWebex(String texto) {
+  try {
     withCredentials([string(credentialsId: 'webex-token', variable: 'TOKEN'),
                      string(credentialsId: 'webex-room', variable: 'SALA')]) {
         sh """
@@ -47,4 +48,7 @@ def avisarWebex(String texto) {
                  -d '{"roomId": "'\$SALA'", "text": "${texto}"}'
         """
     }
+  } catch (err) {
+    echo "Webex no configurado en Jenkins (credenciales webex-token / webex-room): ${err}"
+  }
 }
