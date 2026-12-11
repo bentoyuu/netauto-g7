@@ -1,6 +1,6 @@
 # NetAuto G7 – Automatización de red Cisco
 
-Proyecto de la unidad didáctica **Seguridad y Auditoría de TI** (IDAT). Cada script aplica un
+Proyecto de la unidad didáctica **DevOps: fundamentos** (IDAT, Bloque 2). Cada script aplica un
 laboratorio del curso DevNet Associate (DEVASC) y se ejecuta en la **DEVASC VM**.
 
 | Archivo | Qué hace | Laboratorio base |
